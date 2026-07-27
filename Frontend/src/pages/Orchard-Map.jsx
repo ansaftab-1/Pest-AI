@@ -68,19 +68,16 @@ export default function OrchardMap() {
                     </div>
 
                     {/* Active Alerts Panel */}
-                    <div className="absolute top-[270px] left-6 w-[280px] bg-[#31344A]/95 backdrop-blur-2xl rounded-2xl border border-transparent shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden z-10 p-5">
+                    {/* <div className="absolute top-[270px] left-6 w-[280px] bg-[#31344A]/95 backdrop-blur-2xl rounded-2xl border border-transparent shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden z-10 p-5">
                         <h4 className="text-[11px] font-mono font-medium text-white/50 tracking-[0.2em] mb-4 uppercase">Active Alerts</h4>
                         <div className="bg-[#5D3841] rounded-lg p-3.5 pl-4 flex gap-3 relative overflow-hidden">
                             <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#F97066]"></div>
                             <div className="mt-0.5">
                                 <AlertTriangle className="w-[18px] h-[18px] text-[#F97066]" />
                             </div>
-                            <div>
-                                <div className="text-[13px] font-bold text-[#F97066]">Codling Moth Spike</div>
-                                <div className="text-[11px] text-[#F97066]/70 mt-0.5">Block B-14 • High Density</div>
-                            </div>
+
                         </div>
-                    </div>
+                    </div> */}
 
                     {/* Map Controls */}
                     <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-[#1f1b33] p-1.5 rounded-full border border-transparent shadow-lg shadow-black/50 z-10">
@@ -108,8 +105,13 @@ export default function OrchardMap() {
 
                             {/* Title area */}
                             <h2 className="text-[22px] font-bold text-white leading-tight mb-1">North Ridge Orchard</h2>
-                            <div className="text-[13px] font-medium text-[#F97066] flex items-center gap-1.5 mb-6">
-                                Status: Action Required
+                            {/* <div className="mb-6 flex items-center gap-2">
+                                <span className="text-[11px] uppercase tracking-wide text-neutral-400">Status</span>
+                                <span className="text-[13px] font-semibold text-[#F97066]">Action Required</span>
+                            </div> */}
+                            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#F97066]/20 bg-[#F97066]/10 px-2.5 py-1 text-[12px] font-medium text-[#F97066] mb-6">
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#F97066]" />
+                                Action Required
                             </div>
 
                             {/* Stat cards */}
@@ -174,19 +176,8 @@ export default function OrchardMap() {
             </div>
 
             {/* 4.5 BOTTOM STATUS BAR */}
-            <footer className="h-10 bg-[#151221] border-t border-[#2e2a45] flex items-center justify-between px-6 text-xs text-[#a8a3bd] shrink-0 font-mono">
-                <div className="flex items-center gap-6">
-                    <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
-                        <span className="text-white">System: Online</span>
-                    </div>
-                    <span>Last sync: 2 mins ago</span>
-                </div>
-                <div className="flex items-center gap-6">
-                    <a href="#" className="hover:text-white transition">Privacy Policy</a>
-                    <a href="#" className="hover:text-white transition">API Docs</a>
-                    <span className="text-[#4c3a75]">PestAI Precision Agriculture © 2024</span>
-                </div>
+            <footer className="h-9 bg-[#0B0914] border-t border-[#1E1B32] flex items-center px-6 text-[10px] text-[#6b6880] shrink-0 font-mono">
+                <span>PestAI Precision Agriculture © 2024</span>
             </footer>
         </div>
     );

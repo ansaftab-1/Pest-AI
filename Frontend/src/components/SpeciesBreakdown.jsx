@@ -2,11 +2,14 @@ import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts'
 import Card from './Card.jsx'
 
 const DATA = [
-  { name: 'Peach Fruitfly', value: 68, color: '#8b5cf6' },
-  { name: 'Med Fruitfly', value: 18, color: '#ec4899' },
-  { name: 'Oriental Fruitfly', value: 9, color: '#f59e0b' },
+  { name: 'trocera zonata', value: 68, color: '#8b5cf6' },
+  { name: 'Bactrocera dorsalis', value: 18, color: '#ec4899' },
   { name: 'Other', value: 5, color: '#38bdf8' },
 ]
+
+
+//
+
 
 export default function SpeciesBreakdown() {
   const top = DATA[0]

@@ -111,12 +111,12 @@ export default function TrapAnalytics() {
 
     // Map live Firestore traps to the shape the existing UI expects
     const allPriorityTraps = liveTraps.map(t => ({
-        id:     t.trapId || t.id,
+        id: t.trapId || t.id,
         zoneId: ZONES.find(z => z.name === t.zone)?.id || 'ZONE_A',
         sector: t.zone || 'Unknown',
         status: t.status || 'offline',
         battery: t.batteryLevel ?? 0,
-        signal:  Math.round((t.signalStrength ?? 0) / 25), // 0-100 → 0-4 bars
+        signal: Math.round((t.signalStrength ?? 0) / 25), // 0-100 → 0-4 bars
         species: t.species,
         catchCount: t.catchCount,
         _firestoreId: t.id,
@@ -151,8 +151,8 @@ export default function TrapAnalytics() {
     // Filter traps based on Zone & Search Query
     const filteredTraps = allPriorityTraps.filter(trap => {
         const matchesZone = selectedZone === 'ALL' || trap.zoneId === selectedZone;
-        const matchesSearch = searchQuery === '' || 
-            trap.id.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        const matchesSearch = searchQuery === '' ||
+            trap.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
             trap.sector.toLowerCase().includes(searchQuery.toLowerCase());
         return matchesZone && matchesSearch;
     });
@@ -160,7 +160,7 @@ export default function TrapAnalytics() {
     // Filter events based on Zone & Search Query
     const filteredEvents = events.filter(event => {
         const matchesZone = selectedZone === 'ALL' || event.zoneId === selectedZone;
-        const matchesSearch = searchQuery === '' || 
+        const matchesSearch = searchQuery === '' ||
             event.trap.toLowerCase().includes(searchQuery.toLowerCase()) ||
             event.message.toLowerCase().includes(searchQuery.toLowerCase());
         return matchesZone && matchesSearch;
@@ -168,10 +168,10 @@ export default function TrapAnalytics() {
 
     // Use live metrics when available, fallback to static map
     const activeStats = {
-        online:      liveMetrics.online      ?? zoneStatsMap[selectedZone]?.online      ?? 0,
-        offline:     liveMetrics.offline     ?? zoneStatsMap[selectedZone]?.offline     ?? 0,
+        online: liveMetrics.online ?? zoneStatsMap[selectedZone]?.online ?? 0,
+        offline: liveMetrics.offline ?? zoneStatsMap[selectedZone]?.offline ?? 0,
         maintenance: liveMetrics.maintenance ?? zoneStatsMap[selectedZone]?.maintenance ?? 0,
-        lowPower:    liveMetrics.lowPower    ?? zoneStatsMap[selectedZone]?.lowPower    ?? 0,
+        lowPower: liveMetrics.lowPower ?? zoneStatsMap[selectedZone]?.lowPower ?? 0,
     };
     const activeChart = zoneChartMap[selectedZone] || zoneChartMap.ALL;
     const activeZoneObj = ZONES.find(z => z.id === selectedZone);
@@ -240,67 +240,65 @@ export default function TrapAnalytics() {
 
                             {/* Zone Dropdown */}
                             <div className="relative" ref={dropdownRef}>
-                            <button
-                                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                                className={`w-full sm:w-auto flex items-center justify-between sm:justify-start gap-2 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide border transition shadow-lg ${
-                                    selectedZone !== 'ALL'
+                                <button
+                                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                                    className={`w-full sm:w-auto flex items-center justify-between sm:justify-start gap-2 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide border transition shadow-lg ${selectedZone !== 'ALL'
                                         ? 'bg-[#8b5cf6] text-white border-[#8b5cf6] hover:bg-[#7c3aed]'
                                         : 'bg-[#1A1828] hover:bg-[#25223A] border-[#2c2745] text-[#E4D4FF]'
-                                }`}
-                            >
-                                <div className="flex items-center gap-2">
-                                    <Sliders className={`w-4 h-4 ${selectedZone !== 'ALL' ? 'text-white' : 'text-[#8b5cf6]'}`} />
-                                    <span>{selectedZone === 'ALL' ? 'Filter by Zone' : activeZoneObj?.name}</span>
-                                </div>
-                                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
-                            </button>
-
-                            {/* DROPDOWN MENU */}
-                            {isDropdownOpen && (
-                                <div className="absolute right-0 mt-2 w-64 bg-[#1A1828] border border-[#2c2745] rounded-2xl shadow-2xl z-30 py-2 backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
-                                    <div className="px-4 py-2 border-b border-[#2c2745] flex items-center justify-between">
-                                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#8b87a3]">Select Zone</span>
-                                        {selectedZone !== 'ALL' && (
-                                            <button
-                                                onClick={() => { setSelectedZone('ALL'); setIsDropdownOpen(false); }}
-                                                className="text-[11px] text-[#8b5cf6] hover:text-[#a78bfa] font-medium"
-                                            >
-                                                Reset Filter
-                                            </button>
-                                        )}
+                                        }`}
+                                >
+                                    <div className="flex items-center gap-2">
+                                        <Sliders className={`w-4 h-4 ${selectedZone !== 'ALL' ? 'text-white' : 'text-[#8b5cf6]'}`} />
+                                        <span>{selectedZone === 'ALL' ? 'Filter by Zone' : activeZoneObj?.name}</span>
                                     </div>
-                                    <div className="py-1">
-                                        {ZONES.map((zone) => {
-                                            const isSelected = selectedZone === zone.id;
-                                            return (
+                                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                                </button>
+
+                                {/* DROPDOWN MENU */}
+                                {isDropdownOpen && (
+                                    <div className="absolute right-0 mt-2 w-64 bg-[#1A1828] border border-[#2c2745] rounded-2xl shadow-2xl z-30 py-2 backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
+                                        <div className="px-4 py-2 border-b border-[#2c2745] flex items-center justify-between">
+                                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#8b87a3]">Select Zone</span>
+                                            {selectedZone !== 'ALL' && (
                                                 <button
-                                                    key={zone.id}
-                                                    onClick={() => {
-                                                        setSelectedZone(zone.id);
-                                                        setIsDropdownOpen(false);
-                                                    }}
-                                                    className={`w-full px-4 py-2.5 flex items-center justify-between text-xs font-medium transition ${
-                                                        isSelected
+                                                    onClick={() => { setSelectedZone('ALL'); setIsDropdownOpen(false); }}
+                                                    className="text-[11px] text-[#8b5cf6] hover:text-[#a78bfa] font-medium"
+                                                >
+                                                    Reset Filter
+                                                </button>
+                                            )}
+                                        </div>
+                                        <div className="py-1">
+                                            {ZONES.map((zone) => {
+                                                const isSelected = selectedZone === zone.id;
+                                                return (
+                                                    <button
+                                                        key={zone.id}
+                                                        onClick={() => {
+                                                            setSelectedZone(zone.id);
+                                                            setIsDropdownOpen(false);
+                                                        }}
+                                                        className={`w-full px-4 py-2.5 flex items-center justify-between text-xs font-medium transition ${isSelected
                                                             ? 'bg-[#8b5cf6]/20 text-white font-semibold'
                                                             : 'text-[#8b87a3] hover:bg-white/5 hover:text-white'
-                                                    }`}
-                                                >
-                                                    <div className="flex items-center gap-2">
-                                                        <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-[#8b5cf6]' : 'bg-gray-600'}`} />
-                                                        <span>{zone.name}</span>
-                                                    </div>
-                                                    <div className="flex items-center gap-2">
-                                                        <span className="text-[10px] font-mono bg-white/5 px-2 py-0.5 rounded text-gray-400">
-                                                            {zone.trapCount} traps
-                                                        </span>
-                                                        {isSelected && <Check className="w-4 h-4 text-[#8b5cf6]" />}
-                                                    </div>
-                                                </button>
-                                            );
-                                        })}
+                                                            }`}
+                                                    >
+                                                        <div className="flex items-center gap-2">
+                                                            <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-[#8b5cf6]' : 'bg-gray-600'}`} />
+                                                            <span>{zone.name}</span>
+                                                        </div>
+                                                        <div className="flex items-center gap-2">
+                                                            <span className="text-[10px] font-mono bg-white/5 px-2 py-0.5 rounded text-gray-400">
+                                                                {zone.trapCount} traps
+                                                            </span>
+                                                            {isSelected && <Check className="w-4 h-4 text-[#8b5cf6]" />}
+                                                        </div>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
                                     </div>
-                                </div>
-                            )}
+                                )}
                             </div>
                         </div>
                     </div>
@@ -430,13 +428,8 @@ export default function TrapAnalytics() {
                 {/* BOTTOM STATUS BAR — responsive flex layout */}
                 <footer className="h-auto sm:h-10 bg-[#0B0914] border-t border-[#1E1B32] flex flex-col sm:flex-row items-center justify-between px-4 sm:px-8 py-2 sm:py-0 text-[11px] text-[#a8a3bd] shrink-0 font-mono gap-2 z-20 relative">
                     <div>PestAI Precision Agriculture © 2024</div>
-                    <div className="flex items-center gap-4 sm:gap-6">
-                        <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
-                            <span className="text-white">System: Online</span>
-                        </div>
-                        <span>Last sync: 1 min ago</span>
-                    </div>
+
+
                 </footer>
 
             </div>
@@ -483,10 +476,10 @@ function TrapHealthRow({ trap, adminAccess, onDelete, deletingId }) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 sm:p-4 rounded-xl bg-[#141225] border border-white/5 gap-3 sm:gap-4">
             <div className="flex items-center gap-3 sm:gap-4">
                 <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 ${trap.status === 'offline'
-                        ? 'bg-rose-500/10 text-rose-400'
-                        : trap.battery <= 15
-                            ? 'bg-amber-500/10 text-amber-400'
-                            : 'bg-violet-500/10 text-violet-400'
+                    ? 'bg-rose-500/10 text-rose-400'
+                    : trap.battery <= 15
+                        ? 'bg-amber-500/10 text-amber-400'
+                        : 'bg-violet-500/10 text-violet-400'
                     }`}>
                     {trap.status === 'offline' ? (
                         <ShieldAlert className="w-4 h-4" />
@@ -532,8 +525,8 @@ function TrapHealthRow({ trap, adminAccess, onDelete, deletingId }) {
                             <span
                                 key={bar}
                                 className={`w-1 rounded-sm ${bar <= trap.signal
-                                        ? trap.status === 'offline' ? 'bg-rose-500' : 'bg-[#8b5cf6]'
-                                        : 'bg-[#1F1D36]'
+                                    ? trap.status === 'offline' ? 'bg-rose-500' : 'bg-[#8b5cf6]'
+                                    : 'bg-[#1F1D36]'
                                     }`}
                                 style={{ height: `${bar * 25}%` }}
                             />
@@ -543,8 +536,8 @@ function TrapHealthRow({ trap, adminAccess, onDelete, deletingId }) {
 
                 {/* Status Badge */}
                 <div className={`px-2.5 py-1 rounded-md text-[10px] font-bold font-mono tracking-wider uppercase shrink-0 border ${isOnline
-                        ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                        : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                    : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
                     }`}>
                     {trap.status}
                 </div>

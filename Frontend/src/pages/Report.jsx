@@ -77,7 +77,7 @@ export default function ReportsPage() {
     const [statusFilter, setStatusFilter] = useState('all');
     const [typeFilter, setTypeFilter] = useState('all');
     const [sortOrder, setSortOrder] = useState('newest');
-    
+
     // ── UI Dropdown Toggles ──
     const [isFilterOpen, setIsFilterOpen] = useState(false);
     const [isSortOpen, setIsSortOpen] = useState(false);
@@ -88,7 +88,7 @@ export default function ReportsPage() {
             const res = await reportApi.list();
             if (res.success && res.data?.length > 0) {
                 const mapped = res.data.map(r => ({
-                    id: r.id || 'RPT-' + Math.floor(Math.random()*9000+1000),
+                    id: r.id || 'RPT-' + Math.floor(Math.random() * 9000 + 1000),
                     name: r.title || 'IPM_Report',
                     type: r.type || 'Weekly Summary',
                     generatedAt: r.generatedAt || new Date().toISOString(),
@@ -158,9 +158,9 @@ export default function ReportsPage() {
             }
         }
 
-        setTimeout(() => { 
-            setPreviewLoading(false); 
-            setPreviewReady(true); 
+        setTimeout(() => {
+            setPreviewLoading(false);
+            setPreviewReady(true);
         }, 1200);
     };
 
@@ -209,7 +209,7 @@ export default function ReportsPage() {
     const totalReportsCount = filteredAndSortedReports.length;
     const totalPagesCount = Math.max(1, Math.ceil(totalReportsCount / ITEMS_PER_PAGE));
     const safeCurrentPage = Math.min(currentPage, totalPagesCount);
-    
+
     const paginatedReports = useMemo(() => {
         const start = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
         return filteredAndSortedReports.slice(start, start + ITEMS_PER_PAGE);
@@ -245,11 +245,10 @@ export default function ReportsPage() {
                                 onClick={handleExportCsv}
                                 disabled={exportingCsv}
                                 title={adminAccess ? "Export telemetry data to CSV" : "Export restricted to Admin users."}
-                                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
-                                    adminAccess
-                                        ? 'bg-[#1C1731] hover:bg-[#2A2346] border border-[#8B5CF6]/40 text-[#A78BFA] cursor-pointer'
-                                        : 'bg-[#171131]/60 border border-[#2B214C] text-[#6b6880] hover:border-amber-500/40 cursor-not-allowed'
-                                }`}
+                                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${adminAccess
+                                    ? 'bg-[#1C1731] hover:bg-[#2A2346] border border-[#8B5CF6]/40 text-[#A78BFA] cursor-pointer'
+                                    : 'bg-[#171131]/60 border border-[#2B214C] text-[#6b6880] hover:border-amber-500/40 cursor-not-allowed'
+                                    }`}
                             >
                                 {exportingCsv ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : adminAccess ? <FileSpreadsheet className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5 text-amber-400" />}
                                 Export CSV
@@ -258,11 +257,10 @@ export default function ReportsPage() {
                                 onClick={handleExportPdf}
                                 disabled={exportingPdf}
                                 title={adminAccess ? "Export IPM summary report (HTML/PDF)" : "Export restricted to Admin users."}
-                                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
-                                    adminAccess
-                                        ? 'bg-[#8B5CF6] hover:bg-[#7C3AED] text-white cursor-pointer'
-                                        : 'bg-[#171131]/60 border border-[#2B214C] text-[#6b6880] hover:border-amber-500/40 cursor-not-allowed'
-                                }`}
+                                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${adminAccess
+                                    ? 'bg-[#8B5CF6] hover:bg-[#7C3AED] text-white cursor-pointer'
+                                    : 'bg-[#171131]/60 border border-[#2B214C] text-[#6b6880] hover:border-amber-500/40 cursor-not-allowed'
+                                    }`}
                             >
                                 {exportingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : adminAccess ? <Download className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5 text-amber-400" />}
                                 Export Report (HTML/PDF)
@@ -340,7 +338,7 @@ export default function ReportsPage() {
                                 {totalReportsCount} Total
                             </span>
                             {hasActiveFilters && (
-                                <button 
+                                <button
                                     onClick={resetFilters}
                                     className="flex items-center gap-1 text-[11px] font-medium text-[#F97316] hover:text-white bg-[#2A1618] border border-[#522320] px-2.5 py-0.5 rounded-lg transition"
                                 >
@@ -375,18 +373,17 @@ export default function ReportsPage() {
 
                             {/* Filter Button */}
                             <div className="relative">
-                                <button 
+                                <button
                                     onClick={() => {
                                         setIsFilterOpen(prev => !prev);
                                         setIsSortOpen(false);
                                     }}
-                                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-[12px] font-medium transition shadow-sm border ${
-                                        isFilterOpen || hasActiveFilters
-                                            ? 'bg-[#8B5CF6] border-[#8B5CF6] text-white shadow-[#8b5cf6]/30'
-                                            : 'bg-[#171131] border-[#2B214C] hover:border-[#8B5CF6] text-[#B2A7DB] hover:text-white'
-                                    }`}
+                                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-[12px] font-medium transition shadow-sm border ${isFilterOpen || hasActiveFilters
+                                        ? 'bg-[#8B5CF6] border-[#8B5CF6] text-white shadow-[#8b5cf6]/30'
+                                        : 'bg-[#171131] border-[#2B214C] hover:border-[#8B5CF6] text-[#B2A7DB] hover:text-white'
+                                        }`}
                                 >
-                                    <Filter className="w-3.5 h-3.5" /> 
+                                    <Filter className="w-3.5 h-3.5" />
                                     <span>Filter</span>
                                     {hasActiveFilters && (
                                         <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
@@ -401,8 +398,8 @@ export default function ReportsPage() {
                                                 <Filter className="w-3.5 h-3.5 text-[#8B5CF6]" /> Filter Reports
                                             </span>
                                             {hasActiveFilters && (
-                                                <button 
-                                                    onClick={resetFilters} 
+                                                <button
+                                                    onClick={resetFilters}
                                                     className="text-[10px] text-[#A78BFA] hover:underline"
                                                 >
                                                     Clear All
@@ -425,11 +422,10 @@ export default function ReportsPage() {
                                                             setStatusFilter(item.id);
                                                             setCurrentPage(1);
                                                         }}
-                                                        className={`py-1.5 px-2 rounded-lg text-[11px] font-medium transition ${
-                                                            statusFilter === item.id
-                                                                ? 'bg-[#8B5CF6] text-white font-bold'
-                                                                : 'bg-[#0E0B1F] text-[#A99FC9] hover:bg-[#221A42] hover:text-white'
-                                                        }`}
+                                                        className={`py-1.5 px-2 rounded-lg text-[11px] font-medium transition ${statusFilter === item.id
+                                                            ? 'bg-[#8B5CF6] text-white font-bold'
+                                                            : 'bg-[#0E0B1F] text-[#A99FC9] hover:bg-[#221A42] hover:text-white'
+                                                            }`}
                                                     >
                                                         {item.label}
                                                     </button>
@@ -453,11 +449,10 @@ export default function ReportsPage() {
                                                             setTypeFilter(typeVal);
                                                             setCurrentPage(1);
                                                         }}
-                                                        className={`w-full text-left px-3 py-1.5 rounded-lg text-[11px] flex items-center justify-between transition ${
-                                                            typeFilter === typeVal
-                                                                ? 'bg-[#261B4A] text-[#8B5CF6] font-bold border border-[#8B5CF6]/40'
-                                                                : 'bg-[#0E0B1F] text-[#A99FC9] hover:bg-[#1E1738] hover:text-white'
-                                                        }`}
+                                                        className={`w-full text-left px-3 py-1.5 rounded-lg text-[11px] flex items-center justify-between transition ${typeFilter === typeVal
+                                                            ? 'bg-[#261B4A] text-[#8B5CF6] font-bold border border-[#8B5CF6]/40'
+                                                            : 'bg-[#0E0B1F] text-[#A99FC9] hover:bg-[#1E1738] hover:text-white'
+                                                            }`}
                                                     >
                                                         <span>{typeVal === 'all' ? 'All Report Types' : typeVal}</span>
                                                         {typeFilter === typeVal && <Check className="w-3.5 h-3.5 text-[#8B5CF6]" />}
@@ -471,16 +466,15 @@ export default function ReportsPage() {
 
                             {/* Sort Button */}
                             <div className="relative">
-                                <button 
+                                <button
                                     onClick={() => {
                                         setIsSortOpen(prev => !prev);
                                         setIsFilterOpen(false);
                                     }}
-                                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-[12px] font-medium transition shadow-sm border ${
-                                        isSortOpen
-                                            ? 'bg-[#8B5CF6] border-[#8B5CF6] text-white'
-                                            : 'bg-[#171131] border-[#2B214C] hover:border-[#8B5CF6] text-[#B2A7DB] hover:text-white'
-                                    }`}
+                                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-[12px] font-medium transition shadow-sm border ${isSortOpen
+                                        ? 'bg-[#8B5CF6] border-[#8B5CF6] text-white'
+                                        : 'bg-[#171131] border-[#2B214C] hover:border-[#8B5CF6] text-[#B2A7DB] hover:text-white'
+                                        }`}
                                 >
                                     <ArrowUpDown className="w-3.5 h-3.5 text-[#8B5CF6]" />
                                     <span>{sortLabels[sortOrder]}</span>
@@ -505,11 +499,10 @@ export default function ReportsPage() {
                                                     setSortOrder(item.id);
                                                     setIsSortOpen(false);
                                                 }}
-                                                className={`w-full text-left px-3 py-2 rounded-xl text-[11px] flex items-center justify-between transition ${
-                                                    sortOrder === item.id
-                                                        ? 'bg-[#8B5CF6] text-white font-bold'
-                                                        : 'text-[#A99FC9] hover:bg-[#221A42] hover:text-white'
-                                                }`}
+                                                className={`w-full text-left px-3 py-2 rounded-xl text-[11px] flex items-center justify-between transition ${sortOrder === item.id
+                                                    ? 'bg-[#8B5CF6] text-white font-bold'
+                                                    : 'text-[#A99FC9] hover:bg-[#221A42] hover:text-white'
+                                                    }`}
                                             >
                                                 <span>{item.label}</span>
                                                 {sortOrder === item.id && <Check className="w-3.5 h-3.5" />}
@@ -540,10 +533,10 @@ export default function ReportsPage() {
                             {paginatedReports.length > 0 ? (
                                 <div className="divide-y divide-[#231A40]">
                                     {paginatedReports.map((report) => (
-                                        <ReportRow 
-                                            key={report.id} 
-                                            report={report} 
-                                            onDelete={() => handleDeleteReport(report.id)} 
+                                        <ReportRow
+                                            key={report.id}
+                                            report={report}
+                                            onDelete={() => handleDeleteReport(report.id)}
                                         />
                                     ))}
                                 </div>
@@ -556,7 +549,7 @@ export default function ReportsPage() {
                                     <p className="text-[12px] text-[#7D749F] max-w-[280px] mb-4">
                                         Try adjusting your filters or search terms to find what you are looking for.
                                     </p>
-                                    <button 
+                                    <button
                                         onClick={resetFilters}
                                         className="flex items-center gap-2 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-[12px] font-bold px-4 py-2 rounded-xl transition shadow-lg shadow-[#8b5cf6]/20"
                                     >
@@ -573,23 +566,23 @@ export default function ReportsPage() {
                                     Showing {Math.min((safeCurrentPage - 1) * ITEMS_PER_PAGE + 1, totalReportsCount)} to {Math.min(safeCurrentPage * ITEMS_PER_PAGE, totalReportsCount)} of {totalReportsCount} reports
                                 </span>
                                 <div className="flex items-center gap-1.5">
-                                    <PagBtn 
-                                        onClick={() => setCurrentPage(p => Math.max(1, p - 1))} 
+                                    <PagBtn
+                                        onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                                         disabled={safeCurrentPage === 1}
                                     >
                                         <ChevronLeft className="w-4 h-4" />
                                     </PagBtn>
                                     {Array.from({ length: totalPagesCount }, (_, i) => i + 1).map(p => (
-                                        <PagBtn 
-                                            key={p} 
-                                            active={safeCurrentPage === p} 
+                                        <PagBtn
+                                            key={p}
+                                            active={safeCurrentPage === p}
                                             onClick={() => setCurrentPage(p)}
                                         >
                                             {p}
                                         </PagBtn>
                                     ))}
-                                    <PagBtn 
-                                        onClick={() => setCurrentPage(p => Math.min(totalPagesCount, p + 1))} 
+                                    <PagBtn
+                                        onClick={() => setCurrentPage(p => Math.min(totalPagesCount, p + 1))}
                                         disabled={safeCurrentPage === totalPagesCount}
                                     >
                                         <ChevronRight className="w-4 h-4" />
@@ -605,11 +598,7 @@ export default function ReportsPage() {
                 <footer className="h-9 bg-[#0B0914] border-t border-[#1E1B32] flex items-center justify-between px-6 text-[10px] text-[#6b6880] shrink-0 font-mono">
                     <span>PestAI Precision Agriculture © 2024</span>
                     <div className="flex items-center gap-5">
-                        <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
-                            <span className="text-white">System: Online</span>
-                        </div>
-                        <span>Last sync: 2 mins ago</span>
+                        <div className="flex items-center gap-1.5"></div>
                     </div>
                 </footer>
             </div>
@@ -644,8 +633,8 @@ function TemplateCard({ template, selected, onClick }) {
         <button
             onClick={onClick}
             className={`text-left p-4 rounded-2xl border transition-all duration-200 ${selected
-                    ? 'bg-[#1C1731] border-[#8B5CF6] shadow-[0_0_16px_rgba(139,92,246,0.15)]'
-                    : 'bg-[#120F20] border-[#1E1B32] hover:border-[#3D3560] hover:bg-[#16132A]'
+                ? 'bg-[#1C1731] border-[#8B5CF6] shadow-[0_0_16px_rgba(139,92,246,0.15)]'
+                : 'bg-[#120F20] border-[#1E1B32] hover:border-[#3D3560] hover:bg-[#16132A]'
                 }`}
         >
             <div className="w-10 h-10 rounded-xl bg-[#8B5CF6] flex items-center justify-center mb-3">
@@ -712,9 +701,8 @@ function ReportRow({ report, onDelete }) {
     const typeWords = report.type.split(' ');
 
     return (
-        <div className={`relative grid grid-cols-12 gap-4 py-4 px-1 items-center text-[13px] transition ${
-            isReview ? 'bg-[#1D142B]/50' : 'hover:bg-[#1A1333]/40'
-        }`}>
+        <div className={`relative grid grid-cols-12 gap-4 py-4 px-1 items-center text-[13px] transition ${isReview ? 'bg-[#1D142B]/50' : 'hover:bg-[#1A1333]/40'
+            }`}>
             {/* Left Orange Accent Bar for Requires Review row */}
             {isReview && (
                 <div className="absolute -left-6 top-3 bottom-3 w-[4px] bg-[#F97316] rounded-r-md shadow-[0_0_8px_rgba(249,115,22,0.5)]" />
@@ -722,11 +710,10 @@ function ReportRow({ report, onDelete }) {
 
             {/* Report Name */}
             <div className="col-span-4 flex items-center gap-3">
-                <div className={`w-8 h-9 rounded-lg flex flex-col items-center justify-center shrink-0 border relative ${
-                    isReview 
-                        ? 'bg-[#29171C] border-[#5E2B25] text-[#F97316]' 
-                        : 'bg-[#20183F] border-[#34275E] text-[#A78BFA]'
-                }`}>
+                <div className={`w-8 h-9 rounded-lg flex flex-col items-center justify-center shrink-0 border relative ${isReview
+                    ? 'bg-[#29171C] border-[#5E2B25] text-[#F97316]'
+                    : 'bg-[#20183F] border-[#34275E] text-[#A78BFA]'
+                    }`}>
                     <FileText className="w-4 h-4" />
                     <span className="text-[6.5px] font-black tracking-tight leading-none uppercase mt-0.5">PDF</span>
                 </div>
@@ -794,13 +781,12 @@ function PagBtn({ children, active, disabled, onClick }) {
         <button
             onClick={onClick}
             disabled={disabled}
-            className={`w-7 h-7 flex items-center justify-center rounded-md text-[12px] font-semibold transition ${
-                active
-                    ? 'bg-[#C4B5FD] text-[#1A1137] shadow-md shadow-[#C4B5FD]/20 font-bold'
-                    : disabled
-                        ? 'text-[#4D456E] cursor-not-allowed'
-                        : 'text-[#A99FC9] hover:bg-[#221A42] hover:text-white'
-            }`}
+            className={`w-7 h-7 flex items-center justify-center rounded-md text-[12px] font-semibold transition ${active
+                ? 'bg-[#C4B5FD] text-[#1A1137] shadow-md shadow-[#C4B5FD]/20 font-bold'
+                : disabled
+                    ? 'text-[#4D456E] cursor-not-allowed'
+                    : 'text-[#A99FC9] hover:bg-[#221A42] hover:text-white'
+                }`}
         >
             {children}
         </button>

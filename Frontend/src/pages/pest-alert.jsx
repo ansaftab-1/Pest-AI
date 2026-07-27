@@ -109,9 +109,9 @@ function NavItem({ label, icon: Icon, path }) {
       style={
         active
           ? {
-              background: "rgba(123,108,246,0.85)",
-              color: "#FFFFFF",
-            }
+            background: "rgba(123,108,246,0.85)",
+            color: "#FFFFFF",
+          }
           : { color: "#B5B0C9" }
       }
     >
@@ -166,7 +166,7 @@ function ThermalMap({ activeState }) {
       ctx.translate(cx, cy);
       ctx.rotate((angle * Math.PI) / 180);
       const sweepGrad = ctx.createLinearGradient(0, 0, 80, 0);
-      
+
       if (isResolved) {
         sweepGrad.addColorStop(0, "rgba(139,135,160,0.4)");
       } else if (isExecuting) {
@@ -187,11 +187,11 @@ function ThermalMap({ activeState }) {
       [20, 38, 56, 74].forEach((r, i) => {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        
+
         let colorRgb = "217,72,79";
         if (isResolved) colorRgb = "139,135,160";
         else if (isExecuting) colorRgb = "255,193,184";
-        
+
         ctx.strokeStyle = `rgba(${colorRgb},` + (0.55 - i * 0.1) + ")";
         ctx.lineWidth = i === 0 ? 2.5 : 1.5;
         ctx.stroke();
@@ -374,17 +374,17 @@ export default function PestAlertsPage() {
   // Combined list filter
   const displayHistory = (liveAlerts && liveAlerts.length > 0)
     ? liveAlerts.map((a) => ({
-        id: a.id,
-        icon: a.severity === "CRITICAL" ? AlertTriangle : (a.severity === "WARNING" ? AlertTriangle : Info),
-        severityKey: a.resolved ? "RESOLVED" : (a.severity || "INFO"),
-        title: a.text || "Alert",
-        block: a.zone || "General Zone",
-        trapId: a.trapId || "N/A",
-        time: a.timestamp ? new Date(a.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "recently",
-        action: a.resolved ? "Resolved" : "Requires Review",
-        accent: a.severity === "CRITICAL",
-        resolved: !!a.resolved,
-      }))
+      id: a.id,
+      icon: a.severity === "CRITICAL" ? AlertTriangle : (a.severity === "WARNING" ? AlertTriangle : Info),
+      severityKey: a.resolved ? "RESOLVED" : (a.severity || "INFO"),
+      title: a.text || "Alert",
+      block: a.zone || "General Zone",
+      trapId: a.trapId || "N/A",
+      time: a.timestamp ? new Date(a.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "recently",
+      action: a.resolved ? "Resolved" : "Requires Review",
+      accent: a.severity === "CRITICAL",
+      resolved: !!a.resolved,
+    }))
     : historyList;
 
   const filteredHistory = displayHistory.filter((item) => {
@@ -460,395 +460,395 @@ export default function PestAlertsPage() {
             <div className="ml-auto flex items-center gap-3">
               {/* Notification Bell Dropdown */}
               <div className="relative">
-              <button onClick={() => setNotificationsOpen(!notificationsOpen)}
-                className="relative flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-white/5"
-                style={{ border: "1px solid #232045" }} aria-label="Notifications">
-                <Bell size={16} style={{ color: "#726D8A" }} />
-                {unreadCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full"
-                    style={{ backgroundColor: "#D9484F", border: "2px solid #0E0A23" }} />
-                )}
-              </button>
+                <button onClick={() => setNotificationsOpen(!notificationsOpen)}
+                  className="relative flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-white/5"
+                  style={{ border: "1px solid #232045" }} aria-label="Notifications">
+                  <Bell size={16} style={{ color: "#726D8A" }} />
+                  {unreadCount > 0 && (
+                    <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full"
+                      style={{ backgroundColor: "#D9484F", border: "2px solid #0E0A23" }} />
+                  )}
+                </button>
 
-              {notificationsOpen && (
-                <>
-                  <div className="fixed inset-0 z-20" onClick={() => setNotificationsOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-72 rounded-xl border border-[#232045] bg-[#171230] p-3 shadow-2xl z-30 animate-modal-in text-xs">
-                    <div className="flex items-center justify-between border-b border-[#232045] pb-2 mb-2">
-                      <span className="font-bold text-white">Alert stream</span>
-                      {unreadCount > 0 && (
-                        <button onClick={() => {
-                          setNotifications(prev => prev.map(n => ({ ...n, read: true })));
-                          addToast("Notifications marked as read", "info");
-                        }} className="text-[10px] text-[#7B6CF6] hover:text-[#8F82FF] font-semibold">
-                          Mark all read
-                        </button>
-                      )}
-                    </div>
-                    {notifications.length === 0 ? (
-                      <p className="text-[#726D8A] text-center py-4">No notifications</p>
-                    ) : (
-                      <div className="space-y-1.5 max-h-60 overflow-y-auto scrollbar-thin">
-                        {notifications.map((n) => {
-                          const cfg = SEVERITY_CONFIG[n.type] || SEVERITY_CONFIG.INFO;
-                          return (
-                            <div key={n.id} onClick={() => {
-                              setNotifications(prev => prev.map(item => item.id === n.id ? { ...item, read: true } : item));
-                            }} className={`p-2 rounded-lg border border-transparent transition-colors cursor-pointer ${n.read ? 'hover:bg-white/5 opacity-60' : 'bg-[#150F2E] border-[#232045]'}`}>
-                              <div className="flex items-start gap-2">
-                                <span className="h-1.5 w-1.5 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: cfg.dot }} />
-                                <div className="flex-1 min-w-0">
-                                  <p className="text-white text-[11px] leading-tight font-medium">{n.text}</p>
-                                  <span className="text-[9px] text-[#726D8A] mt-1 block">{n.time}</span>
+                {notificationsOpen && (
+                  <>
+                    <div className="fixed inset-0 z-20" onClick={() => setNotificationsOpen(false)} />
+                    <div className="absolute right-0 mt-2 w-72 rounded-xl border border-[#232045] bg-[#171230] p-3 shadow-2xl z-30 animate-modal-in text-xs">
+                      <div className="flex items-center justify-between border-b border-[#232045] pb-2 mb-2">
+                        <span className="font-bold text-white">Alert stream</span>
+                        {unreadCount > 0 && (
+                          <button onClick={() => {
+                            setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+                            addToast("Notifications marked as read", "info");
+                          }} className="text-[10px] text-[#7B6CF6] hover:text-[#8F82FF] font-semibold">
+                            Mark all read
+                          </button>
+                        )}
+                      </div>
+                      {notifications.length === 0 ? (
+                        <p className="text-[#726D8A] text-center py-4">No notifications</p>
+                      ) : (
+                        <div className="space-y-1.5 max-h-60 overflow-y-auto scrollbar-thin">
+                          {notifications.map((n) => {
+                            const cfg = SEVERITY_CONFIG[n.type] || SEVERITY_CONFIG.INFO;
+                            return (
+                              <div key={n.id} onClick={() => {
+                                setNotifications(prev => prev.map(item => item.id === n.id ? { ...item, read: true } : item));
+                              }} className={`p-2 rounded-lg border border-transparent transition-colors cursor-pointer ${n.read ? 'hover:bg-white/5 opacity-60' : 'bg-[#150F2E] border-[#232045]'}`}>
+                                <div className="flex items-start gap-2">
+                                  <span className="h-1.5 w-1.5 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: cfg.dot }} />
+                                  <div className="flex-1 min-w-0">
+                                    <p className="text-white text-[11px] leading-tight font-medium">{n.text}</p>
+                                    <span className="text-[9px] text-[#726D8A] mt-1 block">{n.time}</span>
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </>
-              )}
-            </div>
-
-            {/* + New Deployment */}
-            <button
-              id="new-deployment-btn"
-              onClick={() => setDeployModalOpen(true)}
-              className="flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90 shrink-0"
-              style={{ background: "linear-gradient(135deg, #AA95FE, #6C63FF)" }}
-            >
-              <Plus size={14} strokeWidth={2.5} /> New Deployment
-            </button>
-          </div>{/* closes ml-auto */}
-          </div>{/* closes sub-toolbar */}
-
-        {/* MAIN VIEW SCROLL AREA */}
-        <main className="flex-1 overflow-y-auto px-6 py-6 space-y-6 scrollbar-thin">
-
-          {/* Page Header */}
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold text-white leading-tight">Pest Alerts Management</h1>
-              <p className="mt-1 text-sm text-[#B5B0C9]">
-                Real-time surveillance and automated recommendation engine for orchard pest outbreaks.
-              </p>
-            </div>
-            
-            {/* Grouped Filter Cluster */}
-            <div className="flex flex-wrap items-center gap-3 rounded-xl px-4 py-2 bg-[#171230] border border-[#232045]">
-              <span className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase">Severity</span>
-              
-              <div className="flex items-center gap-1.5">
-                {["CRITICAL", "WARNING", "INFO"].map((key) => {
-                  const cfg = SEVERITY_CONFIG[key];
-                  const isSelected = activeSeverity === key;
-                  return (
-                    <button key={key} id={"severity-" + key.toLowerCase() + "-btn"}
-                      onClick={() => toggleSeverityFilter(key)}
-                      className="rounded-full px-3 py-1 text-[11px] font-bold uppercase transition-all"
-                      style={{
-                        backgroundColor: isSelected ? cfg.bg : "transparent",
-                        color: isSelected ? "#FFFFFF" : cfg.bg,
-                        border: "1px solid " + (isSelected ? cfg.bg : cfg.bg + "55"),
-                      }}>
-                      {key}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="w-px h-4 bg-[#232045]" />
-              
-              <span className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase">Date Range</span>
-              
-              {/* Date Dropdown */}
-              <div className="relative">
-                <button id="date-range-btn" onClick={() => setDateRangeOpen(!dateRangeOpen)}
-                  className="flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium transition-colors hover:bg-white/5"
-                  style={{ color: "#B5B0C9", border: "1px solid #232045" }}>
-                  {dateRange} <ChevronDown size={11} className={`transition-transform duration-200 ${dateRangeOpen ? 'rotate-180' : ''}`} />
-                </button>
-                {dateRangeOpen && (
-                  <>
-                    <div className="fixed inset-0 z-20" onClick={() => setDateRangeOpen(false)} />
-                    <div className="absolute right-0 mt-1.5 w-36 rounded-xl border border-[#232045] bg-[#171230] p-1 shadow-2xl z-30 animate-modal-in text-xs">
-                      {["Last 24 Hours", "Last 7 Days", "Last 30 Days"].map((option) => (
-                        <button key={option}
-                          onClick={() => {
-                            setDateRange(option);
-                            setDateRangeOpen(false);
-                            addToast(`Date range set to ${option}.`, "info");
-                          }}
-                          className={`w-full text-left rounded-lg px-2.5 py-1.5 transition-colors ${dateRange === option ? 'bg-[#7B6CF6] text-white font-semibold' : 'text-[#B5B0C9] hover:bg-white/5'}`}>
-                          {option}
-                        </button>
-                      ))}
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   </>
                 )}
               </div>
-            </div>
-          </div>
 
-          {/* Main Primary Row: 65% Card + 35% Fleet Status */}
-          <div className="flex gap-5 flex-wrap lg:flex-nowrap">
+              {/* + New Deployment */}
+              <button
+                id="new-deployment-btn"
+                onClick={() => setDeployModalOpen(true)}
+                className="flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90 shrink-0"
+                style={{ background: "linear-gradient(135deg, #AA95FE, #6C63FF)" }}
+              >
+                <Plus size={14} strokeWidth={2.5} /> New Deployment
+              </button>
+            </div>{/* closes ml-auto */}
+          </div>{/* closes sub-toolbar */}
 
-            {/* Active Alert Card */}
-            <div className="flex-1 min-w-0 rounded-2xl p-6 relative overflow-hidden transition-all duration-500"
-              style={{
-                backgroundColor: "#171230",
-                border: activeAlert.status === "Resolved" ? "1px solid #8B87A0" : "2px solid #E14B4B",
-                boxShadow: activeAlert.status === "Resolved" ? "none" : "0 0 24px rgba(217,72,79,0.25)",
-              }}>
-              
-              <div className="flex flex-col lg:flex-row gap-6">
-                {/* Left Card Content */}
-                <div className="flex-1 min-w-0 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+          {/* MAIN VIEW SCROLL AREA */}
+          <main className="flex-1 overflow-y-auto px-6 py-6 space-y-6 scrollbar-thin">
+
+            {/* Page Header */}
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h1 className="text-2xl font-bold text-white leading-tight">Pest Alerts Management</h1>
+                <p className="mt-1 text-sm text-[#B5B0C9]">
+                  Real-time surveillance and automated recommendation engine for orchard pest outbreaks.
+                </p>
+              </div>
+
+              {/* Grouped Filter Cluster */}
+              <div className="flex flex-wrap items-center gap-3 rounded-xl px-4 py-2 bg-[#171230] border border-[#232045]">
+                <span className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase">Severity</span>
+
+                <div className="flex items-center gap-1.5">
+                  {["CRITICAL", "WARNING", "INFO"].map((key) => {
+                    const cfg = SEVERITY_CONFIG[key];
+                    const isSelected = activeSeverity === key;
+                    return (
+                      <button key={key} id={"severity-" + key.toLowerCase() + "-btn"}
+                        onClick={() => toggleSeverityFilter(key)}
+                        className="rounded-full px-3 py-1 text-[11px] font-bold uppercase transition-all"
                         style={{
-                          backgroundColor: activeAlert.status === "Resolved" ? "rgba(139,135,160,0.2)" : "rgba(217,72,79,0.15)",
-                          color: activeAlert.status === "Resolved" ? "#8B87A0" : "#D9484F",
-                          border: "1px solid " + (activeAlert.status === "Resolved" ? "#8B87A0" : "#D9484F"),
+                          backgroundColor: isSelected ? cfg.bg : "transparent",
+                          color: isSelected ? "#FFFFFF" : cfg.bg,
+                          border: "1px solid " + (isSelected ? cfg.bg : cfg.bg + "55"),
                         }}>
-                        <AlertTriangle size={12} />
-                        {activeAlert.status === "Active" && "ACTIVE OUTBREAK DETECTED"}
-                        {activeAlert.status === "Executing" && "DISPATCHING MITIGATION FLEET"}
-                        {activeAlert.status === "Resolved" && "MITIGATION OPERATIONAL"}
-                      </span>
-                      <span className="text-[12px] text-[#726D8A]">{activeAlert.reportedAt}</span>
-                    </div>
+                        {key}
+                      </button>
+                    );
+                  })}
+                </div>
 
-                    <h2 className="text-xl font-bold text-white mb-2">{activeAlert.title}</h2>
+                <div className="w-px h-4 bg-[#232045]" />
 
-                    <p className="text-sm leading-relaxed mb-5 text-[#B5B0C9]">
-                      Larval density has exceeded the{" "}
-                      <span className="font-bold text-[#F0847E]">5% threshold</span>
-                      {" "}in North Sector. Immediate localized treatment required to prevent fruit damage in{" "}
-                      <span className="font-bold text-[#F0847E]">{activeAlert.affectedBlock}</span>.
-                    </p>
+                <span className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase">Date Range</span>
 
-                    {/* Metadata Grid */}
-                    <div className="grid grid-cols-2 gap-3 rounded-xl p-4 mb-4 border border-[#232045]" style={{ backgroundColor: "#150F2E" }}>
-                      {[{ label: "AFFECTED BLOCK", value: activeAlert.affectedBlock, sub: activeAlert.variety },
-                        { label: "TRIGGER TRAP", value: activeAlert.triggerTrap, sub: activeAlert.triggerSource }].map(({ label, value, sub }) => (
-                        <div key={label}>
-                          <p className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase mb-1">{label}</p>
-                          <p className="text-sm font-bold text-white">{value}</p>
-                          <p className="text-[12px] text-[#726D8A]">{sub}</p>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Severity Progress */}
-                    <div className="flex items-center gap-2 mb-5">
-                      <span className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase">SEVERITY</span>
-                      <span className="text-sm font-bold text-[#D9484F]">
-                        {activeAlert.status === "Resolved" ? "Mitigated" : activeAlert.severity}
-                      </span>
-                      <span className="text-xs text-[#726D8A]">{activeAlert.severityLevel}</span>
-                      <div className="flex items-center gap-1 ml-2">
-                        {[1, 2, 3, 4, 5].map((i) => (
-                          <div key={i} className="h-1.5 w-5 rounded-full"
-                            style={{ backgroundColor: i <= 4 ? (activeAlert.status === "Resolved" ? "#8B87A0" : "#D9484F") : "#232045" }} />
+                {/* Date Dropdown */}
+                <div className="relative">
+                  <button id="date-range-btn" onClick={() => setDateRangeOpen(!dateRangeOpen)}
+                    className="flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium transition-colors hover:bg-white/5"
+                    style={{ color: "#B5B0C9", border: "1px solid #232045" }}>
+                    {dateRange} <ChevronDown size={11} className={`transition-transform duration-200 ${dateRangeOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {dateRangeOpen && (
+                    <>
+                      <div className="fixed inset-0 z-20" onClick={() => setDateRangeOpen(false)} />
+                      <div className="absolute right-0 mt-1.5 w-36 rounded-xl border border-[#232045] bg-[#171230] p-1 shadow-2xl z-30 animate-modal-in text-xs">
+                        {["Last 24 Hours", "Last 7 Days", "Last 30 Days"].map((option) => (
+                          <button key={option}
+                            onClick={() => {
+                              setDateRange(option);
+                              setDateRangeOpen(false);
+                              addToast(`Date range set to ${option}.`, "info");
+                            }}
+                            className={`w-full text-left rounded-lg px-2.5 py-1.5 transition-colors ${dateRange === option ? 'bg-[#7B6CF6] text-white font-semibold' : 'text-[#B5B0C9] hover:bg-white/5'}`}>
+                            {option}
+                          </button>
                         ))}
                       </div>
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex items-center gap-3 flex-wrap mt-2">
-                    {activeAlert.status === "Executing" ? (
-                      <button disabled className="rounded-lg px-5 py-2.5 text-sm font-bold text-[#2A1512] cursor-not-allowed opacity-80"
-                        style={{ background: "linear-gradient(135deg, #FFC1B8, #DA8883)" }}>
-                        Dispatching Fleet...
-                      </button>
-                    ) : activeAlert.status === "Resolved" ? (
-                      <button disabled className="rounded-lg px-5 py-2.5 text-sm font-bold text-white cursor-not-allowed"
-                        style={{ backgroundColor: "#59536D" }}>
-                        Mitigation Completed
-                      </button>
-                    ) : (
-                      <button id="execute-recommendation-btn" onClick={handleExecute}
-                        className="rounded-lg px-5 py-2.5 text-sm font-bold text-[#2A1512] transition-opacity hover:opacity-90 active:scale-95 shadow-md flex items-center gap-2"
-                        style={{ background: "linear-gradient(135deg, #FFC1B8, #DA8883)" }}>
-                        <Zap size={16} />⚡ Execute Recommendation
-                      </button>
-                    )}
-
-                    <button id="view-detail-btn" onClick={() => addToast(`Viewing telemetry detail for ${activeAlert.affectedBlock}.`, "info")}
-                      className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white border border-[#232045] bg-[#171230] hover:bg-white/5 transition-colors">
-                      View Detail
-                    </button>
-                  </div>
-                </div>
-
-                {/* Right Side: Thermal Map Panel */}
-                <div className="flex flex-col items-center rounded-xl p-4 w-full lg:w-[200px] shrink-0 border border-[#232045]" style={{ backgroundColor: "#150F2E" }}>
-                  <div className="flex w-full items-center justify-between mb-3">
-                    <span className="flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold text-[#D9484F] bg-[rgba(217,72,79,0.15)] border border-[#D9484F]">
-                      <span className="inline-block h-1.5 w-1.5 rounded-full animate-pulse bg-[#D9484F]" />● LIVE
-                    </span>
-                  </div>
-
-                  <div className="rounded-lg overflow-hidden bg-[#0E0A23] border border-[#232045]">
-                    <ThermalMap activeState={activeAlert.status} />
-                  </div>
-
-                  <div className="w-full mt-4">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase">THERMAL INTENSITY</span>
-                      <span className="text-sm font-bold text-white">{activeAlert.thermalIntensity}%</span>
-                    </div>
-                    <div className="h-1.5 w-full rounded-full overflow-hidden bg-[#232045]">
-                      <div className="h-full rounded-full transition-all duration-1000"
-                        style={{
-                          width: `${activeAlert.thermalIntensity}%`,
-                          background: "linear-gradient(90deg, #7B6CF6, #D9484F)",
-                        }} />
-                    </div>
-                    <p className="text-[11px] mt-2 text-center text-[#726D8A]">GIS Layer: Thermal/Infrared</p>
-                  </div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
 
-            {/* Fleet Status Panel (~35% width) */}
-            <div className="w-full lg:w-[260px] shrink-0 rounded-2xl p-5 flex flex-col justify-between border border-[#232045]" style={{ backgroundColor: "#171230" }}>
-              <div>
-                <p className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase mb-4">FLEET STATUS</p>
+            {/* Main Primary Row: 65% Card + 35% Fleet Status */}
+            <div className="flex gap-5 flex-wrap lg:flex-nowrap">
 
-                <div className="space-y-3">
-                  {[
-                    { label: "Critical Alerts", count: fleetStatus.critical.toString().padStart(2, "0"), cfg: SEVERITY_CONFIG.CRITICAL },
-                    { label: "Warnings", count: fleetStatus.warning.toString().padStart(2, "0"), cfg: SEVERITY_CONFIG.WARNING },
-                    { label: "Resolved (24h)", count: fleetStatus.resolved.toString().padStart(2, "0"), cfg: SEVERITY_CONFIG.RESOLVED },
-                  ].map(({ label, count, cfg }) => (
-                    <div key={label} className="flex items-center justify-between rounded-xl px-4 py-3 border"
-                      style={{ backgroundColor: cfg.badgeBg, borderColor: cfg.badgeBorder }}>
-                      <div className="flex items-center gap-2.5">
-                        <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: cfg.dot }} />
-                        <span className="text-sm text-[#B5B0C9] font-medium">{label}</span>
-                      </div>
-                      <span className="text-lg font-bold" style={{ color: cfg.text }}>{count}</span>
-                    </div>
-                  ))}
-                </div>
+              {/* Active Alert Card */}
+              <div className="flex-1 min-w-0 rounded-2xl p-6 relative overflow-hidden transition-all duration-500"
+                style={{
+                  backgroundColor: "#171230",
+                  border: activeAlert.status === "Resolved" ? "1px solid #8B87A0" : "2px solid #E14B4B",
+                  boxShadow: activeAlert.status === "Resolved" ? "none" : "0 0 24px rgba(217,72,79,0.25)",
+                }}>
 
-                <div className="h-px w-full bg-[#232045] my-4" />
-
-                {/* Threat Trend Bar Chart */}
-                <div>
-                  <p className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase mb-3">THREAT TREND (7d)</p>
-                  <div className="flex items-end gap-1.5 h-16">
-                    {TREND_BARS.map(({ h, type }, i) => (
-                      <div key={i} className="flex-1 rounded-t-sm transition-opacity hover:opacity-100"
-                        style={{
-                          height: h + "%",
-                          backgroundColor: type === "coral" ? "#DA8883" : "#7B6CF6",
-                          opacity: 0.85,
-                        }} />
-                    ))}
-                  </div>
-                  <div className="flex justify-between mt-2">
-                    {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-                      <span key={i} className="flex-1 text-center text-[11px] text-[#726D8A]">{d}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-4 rounded-xl px-4 py-2.5 flex items-center gap-2 border border-[#232045]" style={{ backgroundColor: "#150F2E" }}>
-                <Wifi size={14} className="text-[#7B6CF6]" />
-                <span className="text-xs text-[#B5B0C9]">Fleet Bandwidth: 4.2 MB/s</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Historical & Recent Activity List */}
-          <section className="animate-slide-in">
-            <div className="flex items-center justify-between mb-3">
-              <p className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase">
-                HISTORICAL &amp; RECENT ACTIVITY
-              </p>
-              {(activeSeverity || searchQuery) && (
-                <button onClick={() => { setActiveSeverity(null); setSearchQuery(""); }}
-                  className="text-[11px] text-[#7B6CF6] hover:underline">
-                  Clear Filters
-                </button>
-              )}
-            </div>
-
-            <div className="space-y-3">
-              {filteredHistory.length === 0 ? (
-                <div className="flex flex-col items-center justify-center p-8 rounded-2xl border border-[#232045]" style={{ backgroundColor: "#171230" }}>
-                  <AlertCircle className="text-[#726D8A] mb-2" size={24} />
-                  <p className="text-[#B5B0C9] text-sm">No activity records found</p>
-                </div>
-              ) : (
-                filteredHistory.map((item) => {
-                  const Icon = item.icon;
-                  const cfg = SEVERITY_CONFIG[item.severityKey] || SEVERITY_CONFIG.INFO;
-                  return (
-                    <div key={item.id} id={"activity-" + item.id}
-                      onClick={() => addToast(`Incident record: ${item.title}`, "info")}
-                      className="flex items-center gap-4 rounded-2xl px-5 py-4 cursor-pointer group transition-all border hover:border-[#7B6CF6]/40"
-                      style={{
-                        backgroundColor: "#171230",
-                        borderColor: item.accent ? "#7B6CF6" : "#232045",
-                      }}>
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-                        style={{ backgroundColor: cfg.badgeBg, border: "1px solid " + cfg.badgeBorder }}>
-                        <Icon size={18} style={{ color: cfg.text }} />
-                      </div>
-                      
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2.5 mb-1 flex-wrap">
-                          <span className="text-sm font-bold text-white">{item.title}</span>
-                          <span className="rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
-                            style={{ backgroundColor: cfg.bg }}>
-                            {cfg.label}
-                          </span>
-                        </div>
-                        <p className="text-xs text-[#726D8A]">
-                          {item.block} • Trap ID: {item.trapId} • {item.time}
-                        </p>
-                      </div>
-
-                      <div className="hidden sm:flex items-center gap-3 shrink-0">
-                        {adminAccess && !item.resolved && (
-                          <button
-                            onClick={(e) => handleResolveAlert(item.id, e)}
-                            disabled={resolvingId === item.id}
-                            className="rounded-lg px-3 py-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition flex items-center gap-1.5 disabled:opacity-50"
-                          >
-                            {resolvingId === item.id ? (
-                              <Loader2 size={13} className="animate-spin" />
-                            ) : (
-                              <Check size={13} />
-                            )}
-                            Resolve
-                          </button>
-                        )}
-                        <span className="rounded-lg px-3 py-1.5 text-xs font-medium text-[#B5B0C9] border border-[#232045]"
-                          style={{ backgroundColor: "#150F2E" }}>
-                          {item.action || (item.resolved ? "Resolved" : "Active Monitor")}
+                <div className="flex flex-col lg:flex-row gap-6">
+                  {/* Left Card Content */}
+                  <div className="flex-1 min-w-0 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+                          style={{
+                            backgroundColor: activeAlert.status === "Resolved" ? "rgba(139,135,160,0.2)" : "rgba(217,72,79,0.15)",
+                            color: activeAlert.status === "Resolved" ? "#8B87A0" : "#D9484F",
+                            border: "1px solid " + (activeAlert.status === "Resolved" ? "#8B87A0" : "#D9484F"),
+                          }}>
+                          <AlertTriangle size={12} />
+                          {activeAlert.status === "Active" && "ACTIVE OUTBREAK DETECTED"}
+                          {activeAlert.status === "Executing" && "DISPATCHING MITIGATION FLEET"}
+                          {activeAlert.status === "Resolved" && "MITIGATION OPERATIONAL"}
                         </span>
-                        <ChevronRight size={18} className="transition-transform group-hover:translate-x-0.5 text-[#726D8A]" />
+                        <span className="text-[12px] text-[#726D8A]">{activeAlert.reportedAt}</span>
+                      </div>
+
+                      <h2 className="text-xl font-bold text-white mb-2">{activeAlert.title}</h2>
+
+                      <p className="text-sm leading-relaxed mb-5 text-[#B5B0C9]">
+                        Larval density has exceeded the{" "}
+                        <span className="font-bold text-[#F0847E]">5% threshold</span>
+                        {" "}in North Sector. Immediate localized treatment required to prevent fruit damage in{" "}
+                        <span className="font-bold text-[#F0847E]">{activeAlert.affectedBlock}</span>.
+                      </p>
+
+                      {/* Metadata Grid */}
+                      <div className="grid grid-cols-2 gap-3 rounded-xl p-4 mb-4 border border-[#232045]" style={{ backgroundColor: "#150F2E" }}>
+                        {[{ label: "AFFECTED BLOCK", value: activeAlert.affectedBlock, sub: activeAlert.variety },
+                        { label: "TRIGGER TRAP", value: activeAlert.triggerTrap, sub: activeAlert.triggerSource }].map(({ label, value, sub }) => (
+                          <div key={label}>
+                            <p className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase mb-1">{label}</p>
+                            <p className="text-sm font-bold text-white">{value}</p>
+                            <p className="text-[12px] text-[#726D8A]">{sub}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Severity Progress */}
+                      <div className="flex items-center gap-2 mb-5">
+                        <span className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase">SEVERITY</span>
+                        <span className="text-sm font-bold text-[#D9484F]">
+                          {activeAlert.status === "Resolved" ? "Mitigated" : activeAlert.severity}
+                        </span>
+                        <span className="text-xs text-[#726D8A]">{activeAlert.severityLevel}</span>
+                        <div className="flex items-center gap-1 ml-2">
+                          {[1, 2, 3, 4, 5].map((i) => (
+                            <div key={i} className="h-1.5 w-5 rounded-full"
+                              style={{ backgroundColor: i <= 4 ? (activeAlert.status === "Resolved" ? "#8B87A0" : "#D9484F") : "#232045" }} />
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  );
-                })
-              )}
-            </div>
-          </section>
-        </main>
 
-        {/* FOOTER STATUS BAR */}
-        <footer className="flex items-center gap-6 px-6 shrink-0 overflow-x-auto"
+                    {/* Action Buttons */}
+                    <div className="flex items-center gap-3 flex-wrap mt-2">
+                      {activeAlert.status === "Executing" ? (
+                        <button disabled className="rounded-lg px-5 py-2.5 text-sm font-bold text-[#2A1512] cursor-not-allowed opacity-80"
+                          style={{ background: "linear-gradient(135deg, #FFC1B8, #DA8883)" }}>
+                          Dispatching Fleet...
+                        </button>
+                      ) : activeAlert.status === "Resolved" ? (
+                        <button disabled className="rounded-lg px-5 py-2.5 text-sm font-bold text-white cursor-not-allowed"
+                          style={{ backgroundColor: "#59536D" }}>
+                          Mitigation Completed
+                        </button>
+                      ) : (
+                        <button id="execute-recommendation-btn" onClick={handleExecute}
+                          className="rounded-lg px-5 py-2.5 text-sm font-bold text-[#2A1512] transition-opacity hover:opacity-90 active:scale-95 shadow-md flex items-center gap-2"
+                          style={{ background: "linear-gradient(135deg, #FFC1B8, #DA8883)" }}>
+                          <Zap size={16} />⚡ Execute Recommendation
+                        </button>
+                      )}
+
+                      <button id="view-detail-btn" onClick={() => addToast(`Viewing telemetry detail for ${activeAlert.affectedBlock}.`, "info")}
+                        className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white border border-[#232045] bg-[#171230] hover:bg-white/5 transition-colors">
+                        View Detail
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Right Side: Thermal Map Panel */}
+                  <div className="flex flex-col items-center rounded-xl p-4 w-full lg:w-[200px] shrink-0 border border-[#232045]" style={{ backgroundColor: "#150F2E" }}>
+                    <div className="flex w-full items-center justify-between mb-3">
+                      <span className="flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold text-[#D9484F] bg-[rgba(217,72,79,0.15)] border border-[#D9484F]">
+                        <span className="inline-block h-1.5 w-1.5 rounded-full animate-pulse bg-[#D9484F]" />● LIVE
+                      </span>
+                    </div>
+
+                    <div className="rounded-lg overflow-hidden bg-[#0E0A23] border border-[#232045]">
+                      <ThermalMap activeState={activeAlert.status} />
+                    </div>
+
+                    <div className="w-full mt-4">
+                      <div className="flex items-center justify-between mb-1.5">
+                        <span className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase">THERMAL INTENSITY</span>
+                        <span className="text-sm font-bold text-white">{activeAlert.thermalIntensity}%</span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full overflow-hidden bg-[#232045]">
+                        <div className="h-full rounded-full transition-all duration-1000"
+                          style={{
+                            width: `${activeAlert.thermalIntensity}%`,
+                            background: "linear-gradient(90deg, #7B6CF6, #D9484F)",
+                          }} />
+                      </div>
+                      <p className="text-[11px] mt-2 text-center text-[#726D8A]">GIS Layer: Thermal/Infrared</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Fleet Status Panel (~35% width) */}
+              <div className="w-full lg:w-[260px] shrink-0 rounded-2xl p-5 flex flex-col justify-between border border-[#232045]" style={{ backgroundColor: "#171230" }}>
+                <div>
+                  <p className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase mb-4">FLEET STATUS</p>
+
+                  <div className="space-y-3">
+                    {[
+                      { label: "Critical Alerts", count: fleetStatus.critical.toString().padStart(2, "0"), cfg: SEVERITY_CONFIG.CRITICAL },
+                      { label: "Warnings", count: fleetStatus.warning.toString().padStart(2, "0"), cfg: SEVERITY_CONFIG.WARNING },
+                      { label: "Resolved (24h)", count: fleetStatus.resolved.toString().padStart(2, "0"), cfg: SEVERITY_CONFIG.RESOLVED },
+                    ].map(({ label, count, cfg }) => (
+                      <div key={label} className="flex items-center justify-between rounded-xl px-4 py-3 border"
+                        style={{ backgroundColor: cfg.badgeBg, borderColor: cfg.badgeBorder }}>
+                        <div className="flex items-center gap-2.5">
+                          <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: cfg.dot }} />
+                          <span className="text-sm text-[#B5B0C9] font-medium">{label}</span>
+                        </div>
+                        <span className="text-lg font-bold" style={{ color: cfg.text }}>{count}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="h-px w-full bg-[#232045] my-4" />
+
+                  {/* Threat Trend Bar Chart */}
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase mb-3">THREAT TREND (7d)</p>
+                    <div className="flex items-end gap-1.5 h-16">
+                      {TREND_BARS.map(({ h, type }, i) => (
+                        <div key={i} className="flex-1 rounded-t-sm transition-opacity hover:opacity-100"
+                          style={{
+                            height: h + "%",
+                            backgroundColor: type === "coral" ? "#DA8883" : "#7B6CF6",
+                            opacity: 0.85,
+                          }} />
+                      ))}
+                    </div>
+                    <div className="flex justify-between mt-2">
+                      {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+                        <span key={i} className="flex-1 text-center text-[11px] text-[#726D8A]">{d}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4 rounded-xl px-4 py-2.5 flex items-center gap-2 border border-[#232045]" style={{ backgroundColor: "#150F2E" }}>
+                  <Wifi size={14} className="text-[#7B6CF6]" />
+                  <span className="text-xs text-[#B5B0C9]">Fleet Bandwidth: 4.2 MB/s</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Historical & Recent Activity List */}
+            <section className="animate-slide-in">
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-[11px] font-semibold tracking-wider text-[#726D8A] uppercase">
+                  HISTORICAL &amp; RECENT ACTIVITY
+                </p>
+                {(activeSeverity || searchQuery) && (
+                  <button onClick={() => { setActiveSeverity(null); setSearchQuery(""); }}
+                    className="text-[11px] text-[#7B6CF6] hover:underline">
+                    Clear Filters
+                  </button>
+                )}
+              </div>
+
+              <div className="space-y-3">
+                {filteredHistory.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center p-8 rounded-2xl border border-[#232045]" style={{ backgroundColor: "#171230" }}>
+                    <AlertCircle className="text-[#726D8A] mb-2" size={24} />
+                    <p className="text-[#B5B0C9] text-sm">No activity records found</p>
+                  </div>
+                ) : (
+                  filteredHistory.map((item) => {
+                    const Icon = item.icon;
+                    const cfg = SEVERITY_CONFIG[item.severityKey] || SEVERITY_CONFIG.INFO;
+                    return (
+                      <div key={item.id} id={"activity-" + item.id}
+                        onClick={() => addToast(`Incident record: ${item.title}`, "info")}
+                        className="flex items-center gap-4 rounded-2xl px-5 py-4 cursor-pointer group transition-all border hover:border-[#7B6CF6]/40"
+                        style={{
+                          backgroundColor: "#171230",
+                          borderColor: item.accent ? "#7B6CF6" : "#232045",
+                        }}>
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+                          style={{ backgroundColor: cfg.badgeBg, border: "1px solid " + cfg.badgeBorder }}>
+                          <Icon size={18} style={{ color: cfg.text }} />
+                        </div>
+
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2.5 mb-1 flex-wrap">
+                            <span className="text-sm font-bold text-white">{item.title}</span>
+                            <span className="rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
+                              style={{ backgroundColor: cfg.bg }}>
+                              {cfg.label}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#726D8A]">
+                            {item.block} • Trap ID: {item.trapId} • {item.time}
+                          </p>
+                        </div>
+
+                        <div className="hidden sm:flex items-center gap-3 shrink-0">
+                          {adminAccess && !item.resolved && (
+                            <button
+                              onClick={(e) => handleResolveAlert(item.id, e)}
+                              disabled={resolvingId === item.id}
+                              className="rounded-lg px-3 py-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition flex items-center gap-1.5 disabled:opacity-50"
+                            >
+                              {resolvingId === item.id ? (
+                                <Loader2 size={13} className="animate-spin" />
+                              ) : (
+                                <Check size={13} />
+                              )}
+                              Resolve
+                            </button>
+                          )}
+                          <span className="rounded-lg px-3 py-1.5 text-xs font-medium text-[#B5B0C9] border border-[#232045]"
+                            style={{ backgroundColor: "#150F2E" }}>
+                            {item.action || (item.resolved ? "Resolved" : "Active Monitor")}
+                          </span>
+                          <ChevronRight size={18} className="transition-transform group-hover:translate-x-0.5 text-[#726D8A]" />
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </section>
+          </main>
+
+          {/* FOOTER STATUS BAR */}
+          {/* <footer className="flex items-center gap-6 px-6 shrink-0 overflow-x-auto"
           style={{ height: 36, backgroundColor: "#0E0A23", borderTop: "1px solid #232045" }}>
           {[
             { dot: "#7B6CF6", label: "System: Online" },
@@ -861,8 +861,16 @@ export default function PestAlertsPage() {
               <span className="text-[11px] whitespace-nowrap text-[#726D8A]">{label}</span>
               {i < arr.length - 1 && <span className="ml-6 h-3 w-px shrink-0 bg-[#232045]" />}
             </div>
+
+            
           ))}
-        </footer>
+        </footer> */}
+          <footer className="h-9 bg-[#0B0914] border-t border-[#1E1B32] flex items-center justify-between px-6 text-[10px] text-[#6b6880] shrink-0 font-mono">
+            <span>PestAI Precision Agriculture © 2024</span>
+            <div className="flex items-center gap-5">
+              <div className="flex items-center gap-1.5"></div>
+            </div>
+          </footer>
         </div>
       </div>
 
@@ -872,7 +880,7 @@ export default function PestAlertsPage() {
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setDeployModalOpen(false)} />
           <form onSubmit={handleDeploySubmit} className="relative w-full max-w-md rounded-2xl p-6 border border-[#232045] shadow-2xl overflow-hidden animate-modal-in"
             style={{ backgroundColor: "#171230" }}>
-            
+
             <div className="flex items-center justify-between mb-4 border-b border-[#232045] pb-3">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <Plus className="text-[#7B6CF6]" size={18} /> Schedule New Deployment

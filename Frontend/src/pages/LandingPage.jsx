@@ -14,6 +14,11 @@ function LandingPage() {
   return (
     <div className="min-h-screen bg-[#0B0813] text-white font-sans antialiased selection:bg-purple-500/30 overflow-x-hidden">
 
+      {/* Ambient background glow */}
+      <div className="fixed inset-0 bg-gradient-to-br from-purple-950/30 via-[#0d0620]/50 to-[#0B0813] pointer-events-none" />
+      <div className="fixed top-[-10%] left-[10%] w-[500px] h-[500px] bg-purple-600/15 rounded-full blur-[150px] pointer-events-none" />
+      <div className="fixed bottom-[10%] right-[5%] w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[130px] pointer-events-none" />
+
       {/* HEADER */}
       <header className="border-b border-white/5 bg-[#0B0813]">
         <nav className="max-w-[1280px] mx-auto px-8 h-16 flex items-center justify-between">
@@ -113,10 +118,10 @@ function LandingPage() {
                   with 99.8% uptime.
                 </p>
               </div>
-              <div className="flex items-center gap-2 mt-8">
+              {/* <div className="flex items-center gap-2 mt-8">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                 <span className="text-[11px] font-mono text-emerald-400">System Status: Safe</span>
-              </div>
+              </div> */}
             </div>
 
             {/* Card 2 – AI Outbreak Forecasting */}
@@ -131,10 +136,7 @@ function LandingPage() {
                   predict risk levels 14 days out.
                 </p>
               </div>
-              <div className="flex items-center gap-2 mt-8">
-                <TrendingUp className="w-3.5 h-3.5 text-amber-500" />
-                <span className="text-[11px] font-mono text-amber-400">Trend: Watch for Peaks</span>
-              </div>
+
             </div>
 
             {/* Card 3 – Automated IPM Reporting */}
@@ -149,10 +151,10 @@ function LandingPage() {
                   documentation made effortless.
                 </p>
               </div>
-              <div className="flex items-center gap-2 mt-8">
+              {/* <div className="flex items-center gap-2 mt-8">
                 <AlertTriangle className="w-3.5 h-3.5 text-red-500" />
                 <span className="text-[11px] font-mono text-red-400">Critical: Action Required</span>
-              </div>
+              </div> */}
             </div>
           </div>
         </section>
